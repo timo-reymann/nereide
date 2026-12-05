@@ -61,7 +61,11 @@ func main() {
 	for fileName, config := range i18nMappings {
 		lang := strings.TrimSuffix(fileName, ".json")
 
-		err := writeTemplate(htmlTpl, "index."+lang+".html", config["html"])
+		// The rendered page defaults to auto, the user agent picks the theme
+		htmlConfig := config["html"].(map[string]interface{})
+		htmlConfig["theme_attr"] = ""
+
+		err := writeTemplate(htmlTpl, "index."+lang+".html", htmlConfig)
 		check(err)
 
 		err = writeTemplate(xmlTpl, "index."+lang+".xml", config["xml"])

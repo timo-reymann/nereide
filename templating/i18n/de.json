@@ -1,13 +1,13 @@
 {
   "html": {
     "html_lang": "de",
-    "title": "Wir sind gleich wieder da",
-    "header": "Wir sind gleich wieder für dich da!",
+    "title": "Vorübergehend nicht verfügbar",
+    "header": "Diese Seite ist bald wieder verfügbar.",
     "subheader": "Die Seite ist vorübergehend nicht verfügbar.",
     "options_tease": "Du kannst",
     "option_refresh": "die Seite aktualisieren",
     "option_return": "später wieder kommen",
-    "wait_text": "wenn du lieber warten willst, lass diesen Tab einfach offen, wir aktualisieren für dich alle 5 Sekunden, du wirst auf die Seite geschickt, sobald wir wieder startklar sind!"
+    "wait_text": "Lass diesen Tab geöffnet. Die Seite aktualisiert sich alle 5 Sekunden und leitet weiter, sobald der Dienst wieder verfügbar ist."
   },
   "json": {
     "message": "Das ist jetzt etwas peinlich, aber hier solltest du jetzt eigentliche eine JSON-Response sehen. Leider ist der Dienst gerade offline, wir sind gleich zurück!"
