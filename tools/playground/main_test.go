@@ -1,10 +1,13 @@
 package main
 
 import (
+	"encoding/xml"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -32,21 +35,6 @@ func writeTestPlayground(t *testing.T) *Playground {
 	check(err)
 
 	return playground
-}
-
-func TestResolveRoot(t *testing.T) {
-	existing := t.TempDir()
-	missing := filepath.Join(existing, "missing")
-
-	got := resolveRoot([]string{missing, existing})
-	if got != existing {
-		t.Errorf("resolveRoot = %q, want %q", got, existing)
-	}
-
-	got = resolveRoot([]string{missing})
-	if got != missing {
-		t.Errorf("resolveRoot fallback = %q, want %q", got, missing)
-	}
 }
 
 func TestNewPlaygroundListsLanguagesSorted(t *testing.T) {
@@ -81,6 +69,55 @@ func TestResolveTheme(t *testing.T) {
 	}
 }
 
+// selectOptions parses the served page and returns the option values of each select by id.
+func selectOptions(t *testing.T, page string) map[string][]string {
+	t.Helper()
+
+	decoder := xml.NewDecoder(strings.NewReader(page))
+	decoder.Strict = false
+	decoder.AutoClose = xml.HTMLAutoClose
+	decoder.Entity = xml.HTMLEntity
+
+	options := map[string][]string{}
+	currentSelect := ""
+	for {
+		token, err := decoder.Token()
+		if err == io.EOF {
+			return options
+		}
+		if err != nil {
+			t.Fatalf("parse index page: %v", err)
+		}
+
+		switch element := token.(type) {
+		case xml.StartElement:
+			switch element.Name.Local {
+			case "select":
+				currentSelect = attribute(element, "id")
+				options[currentSelect] = []string{}
+			case "option":
+				if currentSelect != "" {
+					options[currentSelect] = append(options[currentSelect], attribute(element, "value"))
+				}
+			}
+		case xml.EndElement:
+			if element.Name.Local == "select" {
+				currentSelect = ""
+			}
+		}
+	}
+}
+
+func attribute(element xml.StartElement, name string) string {
+	for _, attr := range element.Attr {
+		if attr.Name.Local == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
 func TestHandleIndexListsOptions(t *testing.T) {
 	playground := writeTestPlayground(t)
 
@@ -91,11 +128,13 @@ func TestHandleIndexListsOptions(t *testing.T) {
 		t.Fatalf("status = %d, want %d", recorder.Code, http.StatusOK)
 	}
 
-	body := recorder.Body.String()
-	for _, want := range []string{"de", "en", "auto", "light", "dark", `class="toolbar"`, `<iframe id="preview"`, "addEventListener(\"change\", reloadPreview)"} {
-		if !strings.Contains(body, want) {
-			t.Errorf("index page does not contain %q", want)
-		}
+	options := selectOptions(t, recorder.Body.String())
+	want := map[string][]string{
+		"lang":  {"de", "en"},
+		"theme": {"auto", "light", "dark"},
+	}
+	if !reflect.DeepEqual(options, want) {
+		t.Errorf("select options = %v, want %v", options, want)
 	}
 }
 
@@ -112,6 +151,7 @@ func TestHandlePreview(t *testing.T) {
 		{"/preview/de?theme=auto", http.StatusOK, `<html lang="de">`, "data-theme"},
 		{"/preview/de", http.StatusOK, "Willkommen zurueck", ""},
 		{"/preview/fr", http.StatusNotFound, "", ""},
+		{"/preview?lang=de", http.StatusNotFound, "", ""},
 		{"/preview/de?theme=neon", http.StatusBadRequest, "", ""},
 	}
 

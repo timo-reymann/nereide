@@ -5,7 +5,6 @@ import (
 	"html/template"
 	"log"
 	"net/http"
-	"os"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -13,11 +12,10 @@ import (
 	"github.com/timo-reymann/nereide/templating/util"
 )
 
-const DefaultAddr = ":8080"
+const DefaultAddr = "localhost:8080"
 
-// Candidate roots tried in order when the corresponding flag is not set.
-var defaultTemplateRoots = []string{"templating/templates/", "../../templating/templates/"}
-var defaultI18nRoots = []string{"templating/i18n/", "../../templating/i18n/"}
+const defaultTemplateRoot = "../../templating/templates/"
+const defaultI18nRoot = "../../templating/i18n/"
 
 // themeAttributes maps a color mode to the attribute rendered on the html tag.
 // An empty attribute leaves the theme detection to the user agent.
@@ -146,7 +144,6 @@ const indexPage = `<!DOCTYPE html>
 func (p *Playground) Routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", p.handleIndex)
-	mux.HandleFunc("GET /preview", p.handlePreview)
 	mux.HandleFunc("GET /preview/{lang}", p.handlePreview)
 	return mux
 }
@@ -164,9 +161,6 @@ func resolveTheme(mode string) (string, bool) {
 
 func (p *Playground) resolveLanguage(r *http.Request) (string, bool) {
 	lang := r.PathValue("lang")
-	if lang == "" {
-		lang = r.URL.Query().Get("lang")
-	}
 
 	for _, candidate := range p.languages {
 		if candidate == lang {
@@ -220,36 +214,15 @@ func check(err error) {
 	}
 }
 
-// resolveRoot returns the first candidate folder that exists.
-func resolveRoot(candidates []string) string {
-	for _, candidate := range candidates {
-		if info, err := os.Stat(candidate); err == nil && info.IsDir() {
-			return candidate
-		}
-	}
-
-	return candidates[0]
-}
-
 func main() {
 	addr := flag.String("addr", DefaultAddr, "address the playground listens on")
-	templateFileRoot := flag.String("templates", "", "folder with the landing page templates")
-	i18nRoot := flag.String("i18n", "", "folder with the i18n JSON files")
+	templateFileRoot := flag.String("templates", defaultTemplateRoot, "folder with the landing page templates")
+	i18nRoot := flag.String("i18n", defaultI18nRoot, "folder with the i18n JSON files")
 	flag.Parse()
 
-	templates := *templateFileRoot
-	if templates == "" {
-		templates = resolveRoot(defaultTemplateRoots)
-	}
-
-	i18n := *i18nRoot
-	if i18n == "" {
-		i18n = resolveRoot(defaultI18nRoots)
-	}
-
-	playground, err := NewPlayground(templates, i18n)
+	playground, err := NewPlayground(*templateFileRoot, *i18nRoot)
 	check(err)
 
-	log.Printf("Playground listening on http://localhost%s", *addr)
+	log.Printf("Playground listening on http://%s", *addr)
 	log.Fatal(http.ListenAndServe(*addr, playground.Routes()))
 }

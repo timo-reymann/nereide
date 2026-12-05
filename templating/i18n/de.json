@@ -10,9 +10,9 @@
     "wait_text": "Lass diesen Tab geöffnet. Die Seite aktualisiert sich alle 5 Sekunden und leitet weiter, sobald der Dienst wieder verfügbar ist."
   },
   "json": {
-    "message": "Das ist jetzt etwas peinlich, aber hier solltest du jetzt eigentliche eine JSON-Response sehen. Leider ist der Dienst gerade offline, wir sind gleich zurück!"
+    "message": "Das ist jetzt etwas peinlich, aber hier solltest du jetzt eigentliche eine JSON-Response sehen. Leider ist der Dienst gerade offline, er ist bald wieder verfügbar!"
   },
   "xml": {
-    "message": "Das ist jetzt etwas peinlich, aber hier solltest du jetzt eigentliche eine XML-Response sehen. Leider ist der Dienst gerade offline, wir sind gleich zurück!"
+    "message": "Das ist jetzt etwas peinlich, aber hier solltest du jetzt eigentliche eine XML-Response sehen. Leider ist der Dienst gerade offline, er ist bald wieder verfügbar!"
   }
 }
