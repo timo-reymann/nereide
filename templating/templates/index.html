@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .html_lang }}">
+<html lang="{{ .html_lang }}"{{ with .theme_attr }}{{ . }}{{ end }}>
 <head>
     <title>{{ .title }}</title>
     <meta charset="UTF-8"/>
@@ -11,14 +11,44 @@
             padding: 0;
         }
 
+        :root {
+            color-scheme: light;
+            --page-background: linear-gradient(to right, #91EAE4, #86A8E7, #7F7FD5);
+            --header-color: #ffffff;
+            --instructions-bg: #FEFEFE;
+            --instructions-border: #DCDCDC;
+            --instructions-heading: #e30528;
+            --instructions-text: #122125;
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --page-background: linear-gradient(to right, #0E3B3E, #2E3A67, #3A316B);
+            --header-color: #ffffff;
+            --instructions-bg: #1E2128;
+            --instructions-border: #3A3F4B;
+            --instructions-heading: #FF6B81;
+            --instructions-text: #E8EAED;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            html:not([data-theme="light"]) {
+                color-scheme: dark;
+                --page-background: linear-gradient(to right, #0E3B3E, #2E3A67, #3A316B);
+                --header-color: #ffffff;
+                --instructions-bg: #1E2128;
+                --instructions-border: #3A3F4B;
+                --instructions-heading: #FF6B81;
+                --instructions-text: #E8EAED;
+            }
+        }
+
         html {
             height: 100%;
         }
 
         body {
-            background: #7F7FD5;
-            background: -webkit-linear-gradient(to right, #91EAE4, #86A8E7, #7F7FD5);
-            background: linear-gradient(to right, #91EAE4, #86A8E7, #7F7FD5);
+            background: var(--page-background);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
         }
 
@@ -46,10 +76,11 @@
         }
 
         .container .header {
-            color: white;
+            color: var(--header-color);
             font-size: 4em;
             font-weight: 700;
             text-align: center;
+            margin-bottom: 1rem;
         }
 
         @media (max-width: 650px) {
@@ -62,6 +93,7 @@
             width: 75%;
             height: 13rem;
             padding: 1rem 0;
+            margin-bottom: 1rem;
         }
 
         @media (max-width: 650px) {
@@ -79,11 +111,11 @@
         }
 
         .instructions {
-            background: #FEFEFE;
+            background: var(--instructions-bg);
             width: 80%;
             height: auto;
             padding: 1rem;
-            border: 1px solid #DCDCDC;
+            border: 1px solid var(--instructions-border);
             border-radius: 0.25rem;
         }
 
@@ -96,7 +128,7 @@
         .instructions h2 {
             font-size: 1.25em;
             line-height: 1.3;
-            color: #e30528;
+            color: var(--instructions-heading);
         }
 
         @media (max-width: 650px) {
@@ -108,7 +140,7 @@
         .instructions p {
             font-size: 1.15em;
             line-height: 1.5;
-            color: #122125;
+            color: var(--instructions-text);
         }
 
         @media (max-width: 650px) {

@@ -20,6 +20,7 @@ nereide
 
 - respond with 503 to all requests serving HTML, JSON or XML
 - i18n support
+- dark and light mode, detected by the user agent
 - Pages in `/pages/landing.{lang}.[html,json,xml]` can be overwritten
 
 ## Requirements
@@ -60,6 +61,20 @@ To get started please read the [Contribution Guidelines](./CONTRIBUTING.md).
 
 1. Build image
 2. Execute it and check web server
+
+### Playground
+
+The playground shows language and color mode controls in a toolbar above the preview.
+The preview reloads when you change a control. Select auto to use the user agent's color mode,
+or force dark or light mode.
+
+```sh
+go -C tools/playground run .
+```
+
+Open http://localhost:8080 and select language and color mode. The preview is also
+available directly, for example http://localhost:8080/preview/de?theme=dark.
+Use `-addr`, `-templates` and `-i18n` to change the listen address or the folders.
 
 ### Build
 
