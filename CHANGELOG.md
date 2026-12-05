@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/timo-reymann/nereide/compare/1.8.0...1.9.0) (2026-12-05)
+
+### Features
+
+* add dark mode and landing page playground ([#30](https://github.com/timo-reymann/nereide/issues/30)) ([7d3e319](https://github.com/timo-reymann/nereide/commit/7d3e31964c091d647334f6350fbbe281018a866e))
+
 ## [1.8.0](https://github.com/timo-reymann/nereide/compare/1.7.0...1.8.0) (2026-11-02)
 
 ### Features
