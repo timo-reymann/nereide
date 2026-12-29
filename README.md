@@ -1,5 +1,6 @@
 nereide
 ===
+[![Standard Readme Style](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![LICENSE](https://img.shields.io/github/license/timo-reymann/nereide)](https://github.com/timo-reymann/nereide/blob/main/LICENSE)
 [![Detect new releases and build docker image on new version](https://github.com/timo-reymann/nereide/actions/workflows/main.yml/badge.svg)](https://github.com/timo-reymann/nereide/actions/workflows/main.yml)
 [![GitHub Release](https://img.shields.io/github/v/tag/timo-reymann/nereide.svg?label=version)](https://github.com/timo-reymann/nereide/releases)
@@ -16,14 +17,16 @@ nereide
     They are nymphs of the sea who protect castaways and entertain sailors with games. Just like them this small container fullfills the same purpose.
 </p>
 
-## Features
 
-- respond with 503 to all requests serving HTML, JSON or XML
-- i18n support
-- dark and light mode, detected by the user agent
-- Pages in `/pages/landing.{lang}.[html,json,xml]` can be overwritten
+## Background
 
-## Requirements
+I needed a simple fallback page for the mesh serving applications. The intention is to extend the project further so it
+can
+serve more purposes, like handling xml/json requests + localization in the future.
+
+## Install
+
+### Requirements
 
 - Docker
 
@@ -33,23 +36,12 @@ nereide
 docker run --rm -it -p 8080:8080 timoreymann/nereide
 ```
 
-## Motivation
+## Features
 
-I needed a simple fallback page for the mesh serving applications. The intention is to extend the project further so it
-can
-serve more purposes, like handling xml/json requests + localization in the future.
-
-## Contributing
-
-I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
-
-- Reporting a bug
-- Discussing the current state of the configuration
-- Submitting a fix
-- Proposing new features
-- Becoming a maintainer
-
-To get started please read the [Contribution Guidelines](./CONTRIBUTING.md).
+- respond with 503 to all requests serving HTML, JSON or XML
+- i18n support
+- dark and light mode, detected by the user agent
+- Pages in `/pages/landing.{lang}.[html,json,xml]` can be overwritten
 
 ## Development
 
@@ -81,3 +73,19 @@ Use `-addr`, `-templates` and `-i18n` to change the listen address or the folder
 ```sh
 docker build . -t nereide:latest
 ```
+
+## Contributing
+
+I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
+
+- Reporting a bug
+- Discussing the current state of the configuration
+- Submitting a fix
+- Proposing new features
+- Becoming a maintainer
+
+To get started please read the [Contribution Guidelines](./CONTRIBUTING.md).
+
+## License
+
+This project is licensed under the terms of the [LICENSE](./LICENSE) file.
