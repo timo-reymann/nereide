@@ -1,3 +1,9 @@
+## [1.10.0](https://github.com/timo-reymann/nereide/compare/1.9.0...1.10.0) (2026-12-29)
+
+### Features
+
+* **html:** Add meta tag to lock darkreader ([da82637](https://github.com/timo-reymann/nereide/commit/da82637cfc6756a94f1b8c027de6d3e911cbc1d0))
+
 ## [1.9.0](https://github.com/timo-reymann/nereide/compare/1.8.0...1.9.0) (2026-12-05)
 
 ### Features
